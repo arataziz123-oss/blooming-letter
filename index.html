@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>For Marsha 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BOTANICAL SVG SPRITE (hidden defs, reused everywhere) ============ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <linearGradient id="petalPink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBDCE0"/><stop offset="100%" stop-color="#D8637E"/>
+    </linearGradient>
+    <linearGradient id="petalWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#EDE1DB"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#95A784"/><stop offset="100%" stop-color="#5F7350"/>
+    </linearGradient>
+
+    <path id="petal-rose" d="M60,60 C48,48 46,26 60,6 C74,26 72,48 60,60Z"/>
+    <path id="petal-lily" d="M60,60 C51,44 50,14 60,-2 C70,14 69,44 60,60Z"/>
+
+    <symbol id="rose-pink" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="62" rx="34" ry="30" fill="url(#petalPink)" opacity="0.28"/>
+      <g fill="url(#petalPink)" stroke="#C94C67" stroke-width="0.4" stroke-opacity="0.3">
+        <use href="#petal-rose" transform="rotate(0 60 60)"/>
+        <use href="#petal-rose" transform="rotate(45 60 60)"/>
+        <use href="#petal-rose" transform="rotate(90 60 60)"/>
+        <use href="#petal-rose" transform="rotate(135 60 60)"/>
+        <use href="#petal-rose" transform="rotate(180 60 60)"/>
+        <use href="#petal-rose" transform="rotate(225 60 60)"/>
+        <use href="#petal-rose" transform="rotate(270 60 60)"/>
+        <use href="#petal-rose" transform="rotate(315 60 60)"/>
+      </g>
+      <g fill="#E28A9C" transform="translate(60 60) scale(0.58) translate(-60 -60)">
+        <use href="#petal-rose" transform="rotate(20 60 60)"/>
+        <use href="#petal-rose" transform="rotate(80 60 60)"/>
+        <use href="#petal-rose" transform="rotate(140 60 60)"/>
+        <use href="#petal-rose" transform="rotate(200 60 60)"/>
+        <use href="#petal-rose" transform="rotate(260 60 60)"/>
+        <use href="#petal-rose" transform="rotate(320 60 60)"/>
+      </g>
+      <g fill="#C94C67" transform="translate(60 60) scale(0.3) translate(-60 -60)">
+        <use href="#petal-rose" transform="rotate(0 60 60)"/>
+        <use href="#petal-rose" transform="rotate(90 60 60)"/>
+        <use href="#petal-rose" transform="rotate(180 60 60)"/>
+        <use href="#petal-rose" transform="rotate(270 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="4" fill="#8B2E43"/>
+    </symbol>
+
+    <symbol id="rose-white" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="62" rx="34" ry="30" fill="url(#petalWhite)" opacity="0.28"/>
+      <g fill="url(#petalWhite)" stroke="#D8CBC0" stroke-width="0.4" stroke-opacity="0.4">
+        <use href="#petal-rose" transform="rotate(0 60 60)"/>
+        <use href="#petal-rose" transform="rotate(45 60 60)"/>
+        <use href="#petal-rose" transform="rotate(90 60 60)"/>
+        <use href="#petal-rose" transform="rotate(135 60 60)"/>
+        <use href="#petal-rose" transform="rotate(180 60 60)"/>
+        <use href="#petal-rose" transform="rotate(225 60 60)"/>
+        <use href="#petal-rose" transform="rotate(270 60 60)"/>
+        <use href="#petal-rose" transform="rotate(315 60 60)"/>
+      </g>
+      <g fill="#F3E4D8" transform="translate(60 60) scale(0.58) translate(-60 -60)">
+        <use href="#petal-rose" transform="rotate(20 60 60)"/>
+        <use href="#petal-rose" transform="rotate(80 60 60)"/>
+        <use href="#petal-rose" transform="rotate(140 60 60)"/>
+        <use href="#petal-rose" transform="rotate(200 60 60)"/>
+        <use href="#petal-rose" transform="rotate(260 60 60)"/>
+        <use href="#petal-rose" transform="rotate(320 60 60)"/>
+      </g>
+      <g fill="#E3B9A0" transform="translate(60 60) scale(0.3) translate(-60 -60)">
+        <use href="#petal-rose" transform="rotate(0 60 60)"/>
+        <use href="#petal-rose" transform="rotate(90 60 60)"/>
+        <use href="#petal-rose" transform="rotate(180 60 60)"/>
+        <use href="#petal-rose" transform="rotate(270 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="4" fill="#C6A15B"/>
+    </symbol>
+
+    <symbol id="lily-white" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="60" rx="26" ry="26" fill="url(#petalWhite)" opacity="0.2"/>
+      <g fill="url(#petalWhite)" stroke="#E5D8CC" stroke-width="0.5" stroke-opacity="0.5">
+        <use href="#petal-lily" transform="rotate(0 60 60)"/>
+        <use href="#petal-lily" transform="rotate(60 60 60)"/>
+        <use href="#petal-lily" transform="rotate(120 60 60)"/>
+        <use href="#petal-lily" transform="rotate(180 60 60)"/>
+        <use href="#petal-lily" transform="rotate(240 60 60)"/>
+        <use href="#petal-lily" transform="rotate(300 60 60)"/>
+      </g>
+      <g stroke="#C6A15B" stroke-width="1.4" stroke-linecap="round">
+        <line x1="60" y1="60" x2="52" y2="42"/>
+        <line x1="60" y1="60" x2="60" y2="38"/>
+        <line x1="60" y1="60" x2="68" y2="42"/>
+      </g>
+      <circle cx="52" cy="42" r="2.4" fill="#D8637E"/>
+      <circle cx="60" cy="38" r="2.4" fill="#D8637E"/>
+      <circle cx="68" cy="42" r="2.4" fill="#D8637E"/>
+      <circle cx="60" cy="60" r="3.5" fill="#F3E5AB"/>
+    </symbol>
+
+    <symbol id="leaf" viewBox="0 0 60 100">
+      <path d="M30 100C10 80 8 40 30 0 52 40 50 80 30 100Z" fill="url(#leafGrad)"/>
+      <line x1="30" y1="95" x2="30" y2="10" stroke="#4A5C3D" stroke-width="1" opacity="0.6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Background Audio -->
+<audio id="bg-music" loop>
+  <source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-toggle" class="music-toggle-btn" title="Toggle Music">
+  <span class="music-icon">♪</span>
+  <span class="music-text">Sound Off</span>
+</button>
+
+<!-- Progress dots -->
+<div class="progress-dots">
+  <span class="dot active" data-dot="1"></span>
+  <span class="dot" data-dot="2"></span>
+  <span class="dot" data-dot="3"></span>
+</div>
+
+<!-- Ambient atmosphere -->
+<div class="petals-container"></div>
+<div class="bokeh-container"></div>
+
+<!-- Botanical corner garlands (real SVG flowers, not blobs) -->
+<div class="floral-corner top-left">
+  <div class="floral-glow"></div>
+  <img src="assets/bouquet-blush.png" alt="" class="corner-img">
+</div>
+<div class="floral-corner top-right">
+  <div class="floral-glow"></div>
+  <img src="assets/bouquet-blush.png" alt="" class="corner-img">
+</div>
+<div class="floral-corner bottom-left">
+  <div class="floral-glow"></div>
+  <img src="assets/bouquet-blush.png" alt="" class="corner-img">
+</div>
+<div class="floral-corner bottom-right">
+  <div class="floral-glow"></div>
+  <img src="assets/bouquet-blush.png" alt="" class="corner-img">
+</div>
+
+<!-- ================= PAGE 1: LANDING ================= -->
+<section id="page-1" class="page active-page">
+  <div class="landing-card luxury-frame">
+    <div class="card-inner-ornament"></div>
+    <img src="assets/bouquet-crest.png" alt="" class="crest-img">
+    <p class="script-subtitle">a little surprise for</p>
+    <h1 class="main-title">Marsha</h1>
+    <div class="gold-divider"><span>✦</span></div>
+    <p class="date-tag">celebrating · august 2nd</p>
+    <p class="body-hint">made with care, for a pretty lady on her special day</p>
+    <button id="open-btn" class="luxury-btn">
+      <span>Open</span>
+      <span class="btn-flower">🌸</span>
+    </button>
+  </div>
+</section>
+
+<!-- ================= PAGE 2: GARDEN + LETTER ================= -->
+<section id="page-2" class="page">
+  <div class="content-wrapper">
+
+    <!-- Garden bloom scene -->
+    <div id="garden-scene" class="garden-scene">
+      <div class="garden-row" id="garden-row"></div>
+    </div>
+
+    <!-- Letter -->
+    <div id="letter-card" class="parchment-letter luxury-frame">
+      <div class="card-inner-ornament"></div>
+      <h2 class="letter-heading">Dear Marsha,</h2>
+      <p id="typewriter-text" class="typewriter-body"></p>
+      <div class="letter-footer">
+        <span class="signature">with a quiet kind of care</span>
+      </div>
+    </div>
+
+    <button id="next-btn" class="luxury-btn next-action-btn hidden">
+      <span>Shall We?</span>
+      <span class="btn-arrow">✨</span>
+    </button>
+  </div>
+</section>
+
+<!-- ================= PAGE 3: BIRTHDAY FINALE ================= -->
+<section id="page-3" class="page">
+  <div class="finale-bloom" id="finale-bloom"></div>
+  <div class="content-wrapper finale-wrapper">
+    <div class="parchment-letter luxury-frame finale-card">
+      <div class="card-inner-ornament"></div>
+      <img src="assets/bouquet-jewel.png" alt="" class="finale-accent-img">
+      <p class="script-subtitle small">happy birthday</p>
+      <h2 class="birthday-heading">Marsha</h2>
+      <p class="date-tag">august 2nd, 2026</p>
+
+      <div class="cats-frame-container">
+        <div class="polaroid">
+          <div class="img-placeholder-box">
+            <img id="cats-img" src="assets/cat.jpeg" alt="The Birthday Cats" onerror="this.style.display='none'; document.getElementById('fallback-text').style.display='flex';">
+            <div id="fallback-text" class="fallback-img-text" style="display:none;">
+              <span>🐾</span>
+              <p>photo of the VIPs goes here<br><small>(name the file cat.jpeg)</small></p>
+            </div>
+          </div>
+          <p class="polaroid-caption">I love qaqaq - Kitty</p>
+        </div>
+      </div>
+
+      <div class="prayer-box">
+        <p class="prayer-text">
+          May this year bring you good health, plenty of reasons to smile, moments of peace when you need them most, and all the happiness your kind heart deserves. Thank you for being such a wonderful person. Happy Birthday, Marsha!
+        </p>
+      </div>
+
+      <div class="replay-container">
+        <button id="replay-btn" class="text-link-btn">↺ replay</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAKE TRANSITION (plays between letter & finale) ============ -->
+<div id="cake-scene" class="cake-scene">
+  <p class="wish-text">make a wish</p>
+  <svg class="cake-svg" viewBox="0 0 200 190">
+    <ellipse cx="100" cy="172" rx="72" ry="9" fill="#E8DCCB"/>
+    <rect x="42" y="108" width="116" height="56" rx="10" fill="#F7DFCF"/>
+    <rect x="42" y="108" width="116" height="20" rx="10" fill="#FDF3EA"/>
+    <path d="M42 118 Q52 138 62 118 Q72 138 82 118 Q92 138 100 118 Q108 138 118 118 Q128 138 138 118 Q148 138 158 118 V128 H42 Z" fill="#D8637E" opacity="0.9"/>
+    <g class="candle" id="candle-1" transform="translate(100,55)">
+      <rect x="-3.5" y="0" width="7" height="46" rx="2.5" fill="#C6A15B"/>
+      <rect x="-3.5" y="0" width="7" height="46" rx="2.5" fill="url(#petalPink)" opacity="0.25"/>
+      <path class="flame" d="M0,-16 C8,-6 8,3 0,8 C-8,3 -8,-6 0,-16Z" fill="#F2A65A"/>
+    </g>
+  </svg>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

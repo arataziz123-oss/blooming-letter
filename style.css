@@ -1,0 +1,395 @@
+/* ==========================================
+   Luxury Variables & Reset
+========================================== */
+:root {
+    --bg-ivory: #FBF6EE;
+    --card-parchment: rgba(255, 253, 249, 0.97);
+    --text-main: #3B2B33;
+    --text-muted: #6E5F63;
+    --gold: #C6A15B;
+    --gold-light: #F3E5AB;
+    --gold-dark: #997A15;
+    --blush: #F0C4C9;
+    --rose-deep: #B23A56;
+    --rose-soft: #F9EBEA;
+    --sage: #6E8259;
+
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Montserrat', sans-serif;
+    --font-script: 'Pinyon Script', cursive;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-sans);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(240, 196, 201, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(198, 161, 91, 0.2) 0%, transparent 45%),
+        linear-gradient(160deg, #FFFDF9 0%, #F5E9E3 100%);
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+/* ==========================================
+   Botanical Corner Garlands (real SVG flowers)
+========================================== */
+.floral-corner {
+    position: fixed;
+    width: 210px;
+    height: 210px;
+    pointer-events: none;
+    z-index: 4;
+    filter: drop-shadow(0 10px 20px rgba(178, 58, 86, 0.22));
+}
+.corner-img { width: 100%; height: 100%; object-fit: contain; object-position: top left; position: relative; z-index: 1; }
+.floral-glow {
+    position: absolute; inset: -16px;
+    background: radial-gradient(circle at 25% 25%, rgba(240,196,201,0.4) 0%, rgba(198,161,91,0.15) 45%, transparent 72%);
+    filter: blur(16px);
+    z-index: 0;
+}
+.top-left { top: -8px; left: -8px; }
+.top-right { top: -8px; right: -8px; transform: scaleX(-1); }
+.bottom-left { bottom: -8px; left: -8px; transform: scaleY(-1); }
+.bottom-right { bottom: -8px; right: -8px; transform: scale(-1, -1); }
+
+/* ==========================================
+   Bokeh + Petals
+========================================== */
+.bokeh-container, .petals-container {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+}
+.bokeh-container { z-index: 2; }
+.petals-container { z-index: 3; }
+
+.bokeh-particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(240,196,201,0.4) 60%, transparent 100%);
+    border-radius: 50%;
+    animation: float-bokeh linear infinite;
+}
+@keyframes float-bokeh {
+    0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+    50% { opacity: 0.75; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+.floating-petal {
+    position: absolute;
+    background: linear-gradient(135deg, #FBDCE0 0%, #B23A56 100%);
+    border-radius: 150% 0 150% 0;
+    animation: fall linear infinite;
+    box-shadow: 0 2px 8px rgba(178, 58, 86, 0.2);
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg) scale(0.9); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg) scale(0.9); opacity: 0; }
+}
+
+/* ==========================================
+   Music Toggle & Progress Dots
+========================================== */
+.music-toggle-btn {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid var(--gold);
+    padding: 7px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 7px;
+    font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500;
+    color: var(--text-main);
+    box-shadow: 0 4px 20px rgba(198, 161, 91, 0.25);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+.music-toggle-btn:hover { transform: scale(1.05); box-shadow: 0 6px 25px rgba(198,161,91,0.4); }
+
+.progress-dots {
+    position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+    z-index: 100; display: flex; gap: 8px;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(178,58,86,0.25); transition: all 0.5s ease; }
+.dot.active { background: var(--rose-deep); width: 18px; border-radius: 4px; }
+
+/* ==========================================
+   Page Structure & Frames
+========================================== */
+.page {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 1.1s cubic-bezier(0.4,0,0.2,1);
+    z-index: 10;
+}
+.page.active-page { opacity: 1; pointer-events: auto; }
+
+.content-wrapper {
+    position: relative; z-index: 15; width: 100%; max-width: 620px;
+    padding: 16px; display: flex; flex-direction: column; align-items: center;
+    max-height: 88vh;
+    margin-top: 10px;
+    transform: translateY(-20px);
+    overflow-y: auto;
+}
+.content-wrapper::-webkit-scrollbar { display: none; }
+
+.luxury-frame {
+    background: var(--card-parchment);
+    border: 2px solid var(--gold);
+    box-shadow: 0 25px 60px rgba(107,101,96,0.15), inset 0 0 0 6px rgba(255,255,255,0.85), inset 0 0 0 7px var(--gold-light);
+    position: relative;
+    backdrop-filter: blur(15px);
+}
+.card-inner-ornament {
+    position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 1px dashed rgba(198,161,91,0.45);
+    pointer-events: none;
+}
+
+/* ==========================================
+   Page 1: Landing
+========================================== */
+.landing-card {
+    text-align: center; padding: 3.2rem 2.4rem; max-width: 460px; width: 100%;
+    border-radius: 14px;
+}
+.script-subtitle { font-family: var(--font-script); font-size: 2.6rem; color: var(--rose-deep); margin-bottom: -10px; }
+.script-subtitle.small { font-size: 1.9rem; margin-bottom: -6px; }
+.main-title {
+    font-family: var(--font-serif); font-size: 3.6rem; font-weight: 500;
+    color: var(--rose-deep); letter-spacing: 1px; margin-bottom: 1rem;
+}
+.gold-divider {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    margin: 0 auto 1.6rem auto; width: 75%; color: var(--gold);
+}
+.gold-divider::before, .gold-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.date-tag {
+    font-family: var(--font-sans); font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dark);
+    margin-bottom: 1.1rem;
+}
+.body-hint {
+    font-size: 0.92rem; color: var(--text-muted); font-weight: 300;
+    margin-bottom: 2rem; letter-spacing: 0.3px; line-height: 1.6;
+    font-style: italic; font-family: var(--font-serif); font-size: 1.15rem;
+}
+.luxury-btn {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5E9E3 100%);
+    border: 1.5px solid var(--gold);
+    padding: 1rem 2.6rem; font-family: var(--font-sans); font-size: 0.88rem;
+    font-weight: 600; letter-spacing: 2px; color: var(--text-main);
+    border-radius: 50px; cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+    box-shadow: 0 8px 25px rgba(198,161,91,0.3);
+    display: inline-flex; align-items: center; gap: 10px;
+}
+.luxury-btn:hover {
+    background: #FFF; transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(198,161,91,0.45); border-color: var(--rose-deep);
+}
+
+/* ==========================================
+   Page 2: Garden + Letter
+========================================== */
+.garden-scene {
+    width: 100%; height: 85px; position: relative; margin-bottom: 2px;
+    display: flex; align-items: flex-end; justify-content: center;
+}
+.garden-row {
+    display: flex; align-items: flex-end; justify-content: center; gap: 4px;
+    width: 100%; height: 100%;
+}
+.garden-flower {
+    position: relative; width: 52px; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    opacity: 0;
+}
+.garden-flower.bloom { animation: flower-rise 0.9s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.garden-flower .gf-stem {
+    width: 3px; height: 0; background: var(--sage); border-radius: 2px;
+    transition: height 0.6s ease;
+}
+.garden-flower.bloom .gf-stem { height: 32px; }
+.garden-flower .gf-head {
+    width: 34px; height: 34px; transform: scale(0) rotate(-8deg);
+    transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.35s;
+    filter: drop-shadow(0 3px 6px rgba(178,58,86,0.2));
+}
+.garden-flower.bloom .gf-head { transform: scale(1) rotate(0deg); }
+.garden-flower.sway .gf-head { animation: sway 4s ease-in-out infinite; }
+
+@keyframes flower-rise { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+.parchment-letter {
+    width: 100%; padding: 1.8rem 2.2rem; border-radius: 14px;
+    transform: translateY(20px); opacity: 0;
+    transition: all 1s cubic-bezier(0.16,1,0.3,1);
+    background-image:
+        radial-gradient(circle, rgba(198,161,91,0.07) 1px, transparent 1px),
+        var(--card-parchment);
+    background-size: 14px 14px, auto;
+    max-height: 56vh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+.parchment-letter::-webkit-scrollbar { width: 5px; }
+.parchment-letter::-webkit-scrollbar-thumb { background: rgba(198,161,91,0.4); border-radius: 4px; }
+.parchment-letter.revealed { transform: translateY(0); opacity: 1; }
+.finale-card { transform: translateY(0); opacity: 1; }
+
+.crest-img { display: none !important; }
+.crest-img.small { display: none !important; }
+
+.finale-accent-img {
+    position: absolute; top: -34px; right: -28px; width: 130px; height: auto;
+    z-index: 3; opacity: 0.95;
+    filter: drop-shadow(0 8px 16px rgba(178,58,86,0.2));
+    pointer-events: none;
+}
+
+.letter-heading {
+    font-family: var(--font-serif); font-size: 1.7rem; font-weight: 500;
+    color: var(--rose-deep); margin-bottom: 0.6rem;
+}
+.typewriter-body {
+    font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.65;
+    color: var(--text-muted); min-height: 140px;
+    white-space: pre-wrap;
+}
+.letter-footer {
+    margin-top: 1rem; border-top: 1px solid rgba(198,161,91,0.35); padding-top: 0.5rem;
+}
+.signature { font-family: var(--font-script); font-size: 1.7rem; color: var(--rose-deep); }
+
+.next-action-btn { margin-top: 0.8rem; opacity: 0; transform: translateY(10px); transition: all 0.8s ease; }
+.next-action-btn.visible { opacity: 1; transform: translateY(0); }
+.hidden { display: none !important; }
+
+/* ==========================================
+   Page 3: Birthday Finale
+========================================== */
+.finale-bloom {
+    position: fixed; inset: 0; z-index: 12; pointer-events: none;
+    display: flex; flex-wrap: wrap; align-content: center; justify-content: center;
+    opacity: 0;
+}
+.finale-bloom.show { opacity: 1; transition: opacity 0.4s ease; }
+.finale-bloom .fb-flower {
+    width: 42px; height: 42px; margin: 2px;
+    transform: scale(0);
+    animation: fb-pop 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+@keyframes fb-pop { to { transform: scale(1); } }
+
+.finale-card { text-align: center; padding: 1.8rem 1.6rem; max-height: 80vh; overflow-y: auto; }
+.birthday-heading {
+    font-family: var(--font-serif); font-size: 2.1rem; font-weight: 500;
+    color: var(--rose-deep); margin-bottom: 0.4rem;
+}
+.cats-frame-container { display: flex; justify-content: center; margin-bottom: 0.6rem; }
+.polaroid {
+    background: #FFFFFF; padding: 7px 7px 22px 7px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1), 0 0 0 1px rgba(198,161,91,0.25);
+    transform: rotate(-2deg); transition: transform 0.3s ease;
+    max-width: 175px; width: 100%;
+}
+.polaroid:hover { transform: rotate(0deg) scale(1.03); }
+.img-placeholder-box {
+    width: 100%; height: 110px; background: #F4F1EA;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    position: relative; overflow: hidden;
+}
+.img-placeholder-box img { width: 100%; height: 100%; object-fit: cover; }
+.fallback-img-text { display: none; flex-direction: column; align-items: center; text-align: center; color: #99938B; font-size: 0.75rem; line-height: 1.3; }
+.fallback-img-text span { font-size: 1.5rem; margin-bottom: 3px; display: block; }
+.polaroid-caption { font-family: var(--font-script); font-size: 1.2rem; color: var(--text-muted); margin-top: 4px; }
+
+.prayer-box {
+    background: rgba(255,248,243,0.85);
+    border-left: 3px solid var(--gold);
+    border-top: 1px solid rgba(198,161,91,0.25); border-right: 1px solid rgba(198,161,91,0.25); border-bottom: 1px solid rgba(198,161,91,0.25);
+    padding: 0.7rem 1rem; margin: 0.6rem 0; text-align: left; border-radius: 0 8px 8px 0;
+}
+.prayer-text { font-family: var(--font-serif); font-style: italic; font-size: 0.95rem; line-height: 1.45; color: var(--text-muted); }
+
+.replay-container { margin-top: 0.2rem; }
+.text-link-btn {
+    background: none; border: none; font-family: var(--font-sans); font-size: 0.8rem;
+    color: var(--text-muted); cursor: pointer; letter-spacing: 0.4px; transition: color 0.3s ease;
+}
+.text-link-btn:hover { color: var(--rose-deep); }
+
+/* ==========================================
+   Cake Transition Scene
+========================================== */
+.cake-scene {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.4rem;
+    background: radial-gradient(circle at center, rgba(251,246,238,0.97) 0%, rgba(245,233,227,0.99) 100%);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+.cake-scene.show { opacity: 1; }
+.wish-text {
+    font-family: var(--font-script); font-size: 2.4rem; color: var(--rose-deep);
+    opacity: 0; transform: translateY(8px);
+    transition: all 0.6s ease 0.2s;
+}
+.cake-scene.show .wish-text { opacity: 1; transform: translateY(0); }
+.cake-svg { width: 220px; height: auto; filter: drop-shadow(0 12px 22px rgba(178,58,86,0.18)); animation: cake-float 3.5s ease-in-out infinite; }
+@keyframes cake-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+.cake-svg .flame {
+    transform-origin: 0px 7px;
+    animation: flicker 0.5s ease-in-out infinite alternate;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+@keyframes flicker {
+    from { transform: scale(1) rotate(-3deg); }
+    to { transform: scale(1.12) rotate(3deg); }
+}
+.cake-svg .candle.blown .flame {
+    animation: none; opacity: 0; transform: scale(0) translateY(4px);
+}
+
+/* ==========================================
+   Mobile refinements
+========================================== */
+@media (max-width: 480px) {
+    .main-title { font-size: 2.6rem; }
+    .script-subtitle { font-size: 2rem; }
+    .parchment-letter, .landing-card, .finale-card { padding: 1.4rem 1rem; }
+    .letter-heading { font-size: 1.5rem; }
+    .typewriter-body { font-size: 1rem; min-height: 130px; }
+    .garden-flower { width: 34px; }
+    .garden-flower .gf-head { width: 32px; height: 32px; }
+    .floral-corner { width: 110px; height: 110px; }
+    .crest-img { display: none !important; }
+    .crest-img.small { display: none !important; }
+    .finale-accent-img { width: 80px; top: -16px; right: -12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+.card-inner-ornament {
+    display: none;
+}
